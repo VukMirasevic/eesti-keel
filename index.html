@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Eesti keel – learn Estonian</title>
+<meta name="claude:search" content="Free Duolingo-style course for learning Estonian in English. Twenty short units covering greetings, the letters õ ä ö ü, numbers, family, food, travel, cases, verbs, past tense, plurals, partitive and weather, plus a review mode for missed words, with multiple choice, typing, listening dictation and sentence-building exercises, hearts and XP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#14202e;--mute:#586679;--line:#d6dfea;--acc:#0b5cab;--accink:#fff;--ok:#1f8a4c;--okbg:#e2f4e9;--bad:#c93a3a;--badbg:#fbe6e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1721;--card:#18232f;--ink:#e8eef5;--mute:#9aa9bb;--line:#2b3a4a;--acc:#5aa6ee;--accink:#06182b;--ok:#52c27f;--okbg:#14301f;--bad:#ef7676;--badbg:#3a1b1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1721;--card:#18232f;--ink:#e8eef5;--mute:#9aa9bb;--line:#2b3a4a;--acc:#5aa6ee;--accink:#06182b;--ok:#52c27f;--okbg:#14301f;--bad:#ef7676;--badbg:#3a1b1b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1,.big,.lesson b,.end h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.xp{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
+.sub{color:var(--mute);margin:6px 0 18px}
+.stripe{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:14px 0 18px}
+.stripe i{flex:1}.stripe i:nth-child(1){background:#0072ce}.stripe i:nth-child(2){background:#111}.stripe i:nth-child(3){background:#fff;outline:1px solid var(--line);outline-offset:-1px}
+.path{display:grid;gap:12px}
+.lesson{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 16px}
+.lesson:active{transform:translateY(2px);border-bottom-width:3px}
+.lesson.done{border-color:var(--ok)}
+.ic{font-size:28px;width:46px;height:46px;display:grid;place-items:center;background:var(--bg);border-radius:12px}
+.tx{flex:1}.tx b{display:block;font-size:18px}.tx small{color:var(--mute)}
+.st{font-weight:800;color:var(--acc)}.done .st{color:var(--ok)}
+.hint{color:var(--mute);font-size:13px;margin-top:22px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.x{border:0;background:none;font-size:22px;color:var(--mute);padding:4px 8px}
+.prog{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.hearts{font-weight:700;min-width:44px;text-align:right}
+.pr{color:var(--mute);margin:0 0 8px}
+.big{font-size:36px;font-weight:800;line-height:1.15;margin-bottom:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.spk{border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:20px;padding:6px 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px 16px;font-size:18px}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.inp{width:100%;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.inp.ok{border-color:var(--ok);background:var(--okbg)}.inp.bad{border-color:var(--bad);background:var(--badbg)}
+.acc{display:flex;gap:8px;margin:10px 0 4px}
+.acc button{flex:1;font-size:20px;padding:8px 0;border:2px solid var(--line);background:var(--card);border-radius:10px}
+.ans{min-height:58px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;margin-bottom:16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 14px;font-size:19px}
+.tile:disabled{opacity:.4}
+.fb{margin-top:20px;border-radius:16px;padding:14px 16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb b{font-size:18px}.fb p{margin:4px 0}
+.go{display:block;width:100%;margin-top:14px;background:var(--acc);color:var(--accink);border:0;border-radius:14px;padding:13px;font-weight:700;font-size:17px}
+.fb .go{margin-top:10px}
+.end{text-align:center;padding-top:50px}.end .em{font-size:64px}
+.end h2{font-size:30px;margin:8px 0}
+.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.vs{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:5px 6px;font-size:14px;max-width:128px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;width:100%;margin:6px 0 2px}.vb{font-size:13px;padding:5px 9px;border-radius:10px}
+.intro{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 18px 12px;margin-bottom:6px}.intro h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:12px 0 4px}.intro p{margin:8px 0}.intro code{background:var(--bg);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D=s=>s.split(";").map(x=>{const[p,q,n]=x.split("|");return{et:p.trim(),en:q.trim(),note:n}});
+const LESSONS=[
+{id:"hello",icon:"👋",title:"Greetings",sub:"Tere, aitäh, palun",items:D("Tere|Hello;Tere hommikust|Good morning;Tere õhtust|Good evening;Head aega|Goodbye|Literally “good time”.;Nägemist|See you;Aitäh|Thanks|“Tänan” is a slightly more formal “thank you”.;Palun|Please;Jah|Yes;Ei|No;Vabandust|Sorry;Kuidas läheb?|How are you?;Hästi|Well;Ma ei saa aru|I do not understand")},
+{id:"sounds",intro:"<p>Estonian has four letters English lacks.</p><p><b>õ</b>: say “e” from the back of the mouth, lips flat.<br><b>ä</b>: like “a” in “cat”.<br><b>ö</b>: “e” in “bed” with rounded lips.<br><b>ü</b>: “ee” with rounded lips.</p>",icon:"🔤",title:"Sounds: õ ä ö ü",sub:"Letters English lacks",items:D("õun|apple;äri|business;köök|kitchen;tüdruk|girl;õde|sister;sõber|friend;päev|day;öö|night;tütar|daughter;ülikool|university;õhtu|evening;lõuna|noon"),extra:[
+{prompt:"How is “õ” pronounced?",big:"õ",opts:["Like “o” in “go”","An unrounded back vowel: say “e” from the back of the mouth, lips flat","Like “oo”","Like “i” in “bit”"],a:"An unrounded back vowel: say “e” from the back of the mouth, lips flat",note:"Closest to Russian “ы”. It is a different letter from “o”: õde (sister) vs ode."},
+{prompt:"How is “ä” pronounced?",big:"ä",opts:["Like “a” in “father”","Like “a” in “cat”","Like “ay”","Like “o”"],a:"Like “a” in “cat”"},
+{prompt:"How is “ö” pronounced?",big:"ö",opts:["Like “o” in “go”","Like “e” in “bed” with rounded lips (German ö)","Like “oo”","Like “i”"],a:"Like “e” in “bed” with rounded lips (German ö)"},
+{prompt:"How is “ü” pronounced?",big:"ü",opts:["Like “oo” in “moon”","Like “ee” with rounded lips (German ü)","Like “you”","Like “e” in “bed”"],a:"Like “ee” with rounded lips (German ü)"}]},
+{id:"nums",icon:"🔢",title:"Numbers",sub:"üks, kaks, kolm",items:D("üks|one (1);kaks|two (2);kolm|three (3);neli|four (4);viis|five (5);kuus|six (6);seitse|seven (7);kaheksa|eight (8);üheksa|nine (9);kümme|ten (10);kakskümmend|twenty (20);sada|one hundred (100);tuhat|one thousand (1000)")},
+{id:"me",icon:"🙋",title:"About me",sub:"Names, origin, languages",items:D("Mina olen Mari|I am Mari|“mina” is often dropped: “Olen Mari”.;Mis su nimi on?|What is your name?;Minu nimi on Jaan|My name is Jaan;Rõõm tutvuda|Nice to meet you;Kust sa pärit oled?|Where are you from?;Ma olen pärit Serbiast|I am from Serbia|“-st” means “from” (elative case).;Ma elan Tallinnas|I live in Tallinn|“-s” means “in” (inessive case).;Ma räägin inglise keelt|I speak English;Ma õpin eesti keelt|I am learning Estonian")},
+{id:"colors",icon:"🎨",title:"Colours",sub:"punane, sinine, must",items:D("punane|red;sinine|blue;roheline|green;kollane|yellow;must|black;valge|white;hall|grey;pruun|brown;oranž|orange;roosa|pink")},
+{id:"family",icon:"👨‍👩‍👧",title:"Family",sub:"ema, isa, vend, õde",items:D("ema|mother;isa|father;vend|brother;õde|sister;vanaema|grandmother;vanaisa|grandfather;poeg|son;tütar|daughter;laps|child;sõber|friend;Mul on õde|I have a sister|“mul on” (literally “at me is”) means “I have”.;Ta on mu sõber|He or she is my friend")},
+{id:"food",icon:"🍞",title:"Food & drink",sub:"leib, kohv, vesi",items:D("leib|bread;piim|milk;vesi|water;kohv|coffee;tee|tea;juust|cheese;liha|meat;kala|fish;õun|apple;kartul|potato;supp|soup;Ma tahan vett|I want water|“vett” is the partitive form of “vesi”.;Üks kohv, palun|One coffee, please;Mul on nälg|I am hungry;Mul on janu|I am thirsty;Maitsev|Delicious")},
+{id:"shop",icon:"🛒",title:"Café & shopping",sub:"Prices, bills, tables",items:D("pood|shop;raha|money;hind|price;odav|cheap;kallis|expensive;laud|table;Üks laud kahele|A table for two;Kui palju see maksab?|How much does this cost?;Arve, palun|The bill, please;Kas ma võin maksta kaardiga?|Can I pay by card?")},
+{id:"time",icon:"📅",title:"Days & time",sub:"esmaspäev, täna, homme",items:D("esmaspäev|Monday;teisipäev|Tuesday;kolmapäev|Wednesday;neljapäev|Thursday;reede|Friday;laupäev|Saturday;pühapäev|Sunday;täna|today;homme|tomorrow;eile|yesterday;hommik|morning;Mis kell on?|What time is it?")},
+{id:"be",icon:"🧩",title:"To be: olema",sub:"ma olen, sa oled, ta on",items:D("ma olen|I am;sa oled|you are;ta on|he or she is;me oleme|we are;te olete|you (plural) are;nad on|they are;Ma ei ole|I am not;kodus|at home;Ma olen kodus|I am at home;Kas sa oled kodus?|Are you at home?")},
+{id:"go",icon:"🧭",title:"Getting around",sub:"Directions in Tallinn",items:D("linn|city;tänav|street;jaam|station;lennujaam|airport;bussipeatus|bus stop;otse|straight ahead;paremale|to the right;vasakule|to the left;Kus on tualett?|Where is the toilet?;Kus on bussipeatus?|Where is the bus stop?")},
+{id:"cases",intro:"<p>Estonian has <b>14 cases</b>. Endings do the work of English words like in, from and on.</p><p><b>-s</b> in (majas)<br><b>-st</b> out of (majast)<br><b>-le</b> onto (majale)<br><b>-l</b> on (majal)<br>“Into the house” is <b>majja</b>.</p>",icon:"📚",title:"Cases: maja",sub:"14 cases, 6 shown here",items:D("maja|house;majas|in the house|Inessive: where? Inside.;majast|out of the house|Elative: from where? From inside.;majja|into the house|Illative: to where? Inside.;majale|onto the house|Allative: to where? Onto.;majal|on the house|Adessive: where? On or at."),extra:[
+{prompt:"How many cases does Estonian have?",big:"14",opts:["6","10","14","21"],a:"14",note:"Endings do most of the work that English prepositions (in, from, on) do."},
+{prompt:"What does the ending “-s” in “majas” mean?",big:"-s",opts:["in","out of","onto","without"],a:"in"},
+{prompt:"Which ending means “out of” (from inside)?",big:"?",opts:["-s (majas)","-st (majast)","-le (majale)","-l (majal)"],a:"-st (majast)"}]},
+{id:"verbs",icon:"🏃",title:"Everyday verbs",sub:"ma söön, ma joon, ma lähen",items:D("ma tahan|I want;ma armastan|I love;ma söön|I eat;ma joon|I drink;ma lähen|I go;ma tulen|I come;ma näen|I see;ma tean|I know;ma räägin|I speak;ma töötan|I work;ma magan|I sleep;ma loen|I read;ma kirjutan|I write;ma ostan|I buy;Mulle meeldib kohv|I like coffee|“mulle meeldib” (literally “to me is pleasing”) means “I like”.;Ma ei tea|I do not know")},
+{id:"past",icon:"⏪",title:"Past tense",sub:"ma olin, ma sõin, ma läksin",items:D("ma olin|I was;sa olid|you were;ta oli|he or she was;me olime|we were;ma sõin|I ate|Past of “söön”. The stem changes.;ma jõin|I drank;ma läksin|I went;ma tulin|I came;ma nägin|I saw;ma ostsin|I bought;ma töötasin|I worked;Eile olin kodus|Yesterday I was at home;Ma ostsin leiba|I bought bread")},
+{id:"plural",icon:"👥",title:"Plurals",sub:"kass, kassid",items:D("kass|cat;kassid|cats|Plural: add “-d” to the stem.;koer|dog;koerad|dogs;raamat|book;raamatud|books;auto|car;autod|cars;laps|child;lapsed|children;sõber|friend;sõbrad|friends;õun|apple;õunad|apples")},
+{id:"partitive",icon:"🥛",title:"Partitive case",sub:"kohvi, leiba, vett",items:D("Ma joon kohvi|I drink coffee|Partitive often marks “some” or an unfinished action.;Ma söön leiba|I eat bread;Ma näen koera|I see a dog;Ma loen raamatut|I read a book;Ma armastan kassi|I love cats;Ma ostan piima|I buy milk;kaks kohvi|two coffees|After numbers above one, the noun is partitive.;kaks õlut|two beers")},
+{id:"a2",icon:"💬",title:"Everyday phrases",sub:"Getting by in daily life",items:D("Mul on kiire|I am in a hurry;Mul on kahju|I am sorry;Mul on külm|I am cold;Mul on palav|I am hot;Palun korrake|Please repeat;Kas te räägite inglise keelt?|Do you speak English?;Ma ei räägi eesti keelt hästi|I do not speak Estonian well;Palun rääkige aeglasemalt|Please speak more slowly;Mis see on?|What is this?;Head isu|Enjoy your meal;Terviseks|Cheers;Palju õnne|Congratulations")},
+{id:"weather",icon:"⛅",title:"Weather & seasons",sub:"ilm, vihm, talv",items:D("ilm|weather;päike|sun;vihm|rain;lumi|snow;tuul|wind;külm|cold;soe|warm;kevad|spring;suvi|summer;sügis|autumn;talv|winter;Täna sajab vihma|It is raining today")},
+{id:"gradation",icon:"⚖️",title:"Consonant gradation",sub:"kukk → kuke, pood → poe",intro:"<p>Many Estonian words have a <b>strong</b> and a <b>weak</b> grade. The strong grade is the dictionary form. The weak grade shows up in many other forms, such as the genitive (“of the…”).</p><p>Common patterns: <code>kk→k</code> kukk → kuke, <code>pp→p</code> kapp → kapi, <code>tt→t</code> jutt → jutu, <code>nd→nn</code> lind → linnu, <code>ld→ll</code> kuld → kulla. Sometimes a letter vanishes: pood → poe, tuba → toa.</p><p>You cannot always predict which words change, so learn the genitive together with each noun.</p>",items:D("kukk|rooster;kuke|of the rooster;kapp|cupboard;kapi|of the cupboard;jutt|story;jutu|of the story;lind|bird;linnu|of the bird;kuld|gold;kulla|of gold;pood|shop;poe|of the shop;tuba|room;toa|of the room;vend|brother;venna|of the brother;õde|sister;õe|of the sister")},
+{id:"genitive",icon:"🔗",title:"Genitive: whose?",sub:"Mari raamat, õe nimi",intro:"<p>The genitive answers “whose?” or “of what?”, and it goes <b>before</b> the noun: <code>Mari raamat</code> (Mari’s book).</p><p>Often you take the weak-grade stem and add a vowel: raamat → raamatu. Many words do not change at all: ema, isa, maja. Names that end in a consonant usually add -i: Jaan → Jaani.</p>",items:D("Mari raamat|Mari’s book;Jaani auto|Jaan’s car;ema auto|mother’s car;isa maja|father’s house;õe nimi|sister’s name|Genitive of “õde”: the “d” drops.;venna sõber|brother’s friend|Genitive of “vend”: “nd” becomes “nn”.;linna keskus|city centre|Genitive of “linn”.;Eesti pealinn|the capital of Estonia;raamatu hind|the price of the book|Genitive of “raamat” adds “-u”.;toa aken|the window of the room|Genitive of “tuba”: the “b” drops.")}
+];
+const U=(id,icon,title,items,talk)=>LESSONS.push({id,icon,title,sub:talk?"With a dialogue or text":"A1 topic",items:D(items),talk});
+const T=(lines,qs)=>({lines:lines.split(";").map(x=>x.split("|")),qs:qs.map(x=>x.split("|"))});
+U("ask","❓","Question words","kes|who;mis|what;kus|where;kuhu|where to;millal|when;miks|why;kuidas|how;kui palju|how much");
+U("post","📦","Where is it?","laua all|under the table;laua peal|on the table|Postpositions follow a genitive noun.;maja ees|in front of the house;maja taga|behind the house;poe kõrval|next to the shop;sõbraga|with a friend|“-ga” means “with”.;suhkruta|without sugar|“-ta” means “without”.");
+U("pres","🔁","Present tense","ma elan|I live;sa elad|you live;ta elab|he or she lives;me elame|we live;te elate|you (plural) live;nad elavad|they live");
+U("clock","🕒","Time and dates","Kell on kolm|It is three o’clock;Kell on pool neli|It is half past three|Literally “half four”.;Kell on veerand viis|It is a quarter past four;jaanuar|January;mai|May;juuni|June;Täna on esimene jaanuar|Today is the first of January");
+U("price","💶","Prices","euro|euro;sent|cent;See maksab viis eurot|It costs five euros;Liiga kallis|Too expensive;Kas teil on piima?|Do you have milk?;Ma võtan selle|I will take this");
+U("health","🩺","Health","pea|head;kõht|stomach;arst|doctor;apteek|pharmacy;Mul valutab pea|I have a headache;Ma olen haige|I am ill;Appi!|Help!");
+U("home","🏠","Home","korter|flat;magamistuba|bedroom;vannituba|bathroom;voodi|bed;tool|chair;aken|window;uks|door");
+U("d_cafe","☕","In a café","Mida te soovite?|What would you like?;Üks kohv, palun|One coffee, please;Kas piimaga?|With milk?;Jah, palun|Yes, please;Kolm eurot|Three euros",
+ T("Waiter|Tere! Mida te soovite?|Hello! What would you like?;You|Üks kohv, palun.|One coffee, please.;Waiter|Kas piimaga?|With milk?;You|Jah, palun.|Yes, please.;Waiter|Kolm eurot.|Three euros.",["What is ordered?|A coffee|A tea|A soup","How much is it?|Three euros|Two euros|Five euros"]));
+U("d_way","🗺️","Asking the way","Vabandage!|Excuse me!;Kus on jaam?|Where is the station?;Minge otse|Go straight ahead;Siis vasakule|Then to the left;Kas see on kaugel?|Is it far?;Ei, viis minutit|No, five minutes",
+ T("You|Vabandage! Kus on jaam?|Excuse me! Where is the station?;Woman|Minge otse, siis vasakule.|Go straight, then left.;You|Kas see on kaugel?|Is it far?;Woman|Ei, viis minutit.|No, five minutes.",["What are you looking for?|The station|The airport|The pharmacy","Which way do you turn?|Left|Right|Neither"]));
+U("d_meet","🤝","Meeting someone","Mis su nimi on?|What is your name?;Kus sa elad?|Where do you live?;Ma elan Tartus|I live in Tartu;Kellena sa töötad?|What do you work as?;Ma olen õpetaja|I am a teacher",
+ T("Mari|Tere! Mis su nimi on?|Hi! What is your name?;Jaan|Minu nimi on Jaan.|My name is Jaan.;Mari|Kus sa elad?|Where do you live?;Jaan|Ma elan Tartus.|I live in Tartu.;Mari|Kellena sa töötad?|What do you work as?;Jaan|Ma olen õpetaja.|I am a teacher.",["Where does Jaan live?|In Tartu|In Tallinn|In Narva","What is his job?|Teacher|Doctor|Waiter"]));
+U("read","📨","Reading: messages","Kohtume kell kuus|Let’s meet at six;kino ees|in front of the cinema;Pood on avatud|The shop is open;Pood on suletud|The shop is closed;pühapäeval|on Sunday",
+ T("Message|Tere! Kohtume kell kuus kino ees.|Hi! Let’s meet at six in front of the cinema.;Sign|Pühapäeval on pood suletud.|On Sunday the shop is closed.",["When do you meet?|At six|At five|At seven","When is the shop closed?|On Sunday|On Saturday|On Monday"]));
+U("clothes","👕","Clothes","särk|shirt;püksid|trousers;kleit|dress;jope|jacket;kingad|shoes;müts|hat;sokid|socks;Ma kannan jopet|I am wearing a jacket");
+U("body","🖐️","Body","käsi|hand;jalg|leg or foot;silm|eye;kõrv|ear;nina|nose;suu|mouth;selg|back;hammas|tooth");
+U("work","💼","Work","töö|work;müüja|shop assistant;kokk|cook;bussijuht|bus driver;kontor|office;koosolek|meeting;Ma töötan kontoris|I work in an office");
+U("hobby","⚽","Hobbies","muusika|music;jalgpall|football;ujumine|swimming;Mulle meeldib ujuda|I like to swim;Ma mängin kitarri|I play the guitar;Mulle meeldib tantsida|I like to dance");
+U("ride","🚌","Transport","buss|bus;tramm|tram;rong|train;lennuk|aeroplane;jalgratas|bicycle;pilet|ticket;Ma sõidan bussiga|I travel by bus;Millal rong väljub?|When does the train leave?");
+U("appt","🗓️","Appointments","Ma soovin aega broneerida|I would like to book a time;Kas reede sobib?|Does Friday suit you?;Kahjuks ei sobi|Unfortunately it does not suit;Kell kümme sobib|Ten o’clock works;Ma hilinen|I am running late;Ma ei saa tulla|I cannot come",
+ {...T("Clerk|Tere! Kas reede sobib?|Hello! Does Friday suit you?;You|Kahjuks ei sobi.|Unfortunately it does not.;Clerk|Aga esmaspäev kell kümme?|What about Monday at ten?;You|Jah, kell kümme sobib.|Yes, ten o’clock works.",["Which day does not work?|Friday|Monday|Sunday","When is the appointment?|Monday at ten|Friday at ten|Monday at two"]),hide:1});
+const WRITE=[["Your friend invites you out today. Write that you cannot come.","Kahjuks ma ei saa täna tulla."],["Write a message saying you are running late and will arrive at six.","Tere! Ma hilinen. Ma tulen kell kuus."],["Introduce yourself: name, where you live, and one thing you like.","Minu nimi on Jaan. Ma elan Tartus. Mulle meeldib muusika."],["Form: write your answer to “Kus te elate?” as a full sentence.","Ma elan Tartus."]];
+const PIC={"õun":"🍎","leib":"🍞","piim":"🥛","vesi":"💧","kohv":"☕","juust":"🧀","liha":"🥩","kala":"🐟","kartul":"🥔","supp":"🍲","kass":"🐈","koer":"🐕","raamat":"📖","auto":"🚗","maja":"🏠","päike":"☀️","vihm":"🌧️","lumi":"❄️","tuul":"💨","särk":"👔","püksid":"👖","kleit":"👗","jope":"🧥","kingad":"👞","müts":"🧢","sokid":"🧦","käsi":"✋","jalg":"🦵","silm":"👁️","kõrv":"👂","nina":"👃","suu":"👄","hammas":"🦷","buss":"🚌","tramm":"🚋","rong":"🚆","lennuk":"✈️","jalgratas":"🚲","pilet":"🎫","voodi":"🛏️","tool":"🪑","aken":"🪟","uks":"🚪","arst":"🧑‍⚕️","muusika":"🎵","jalgpall":"⚽"};
+const pic=k=>PIC[k]?`<div style="font-size:96px;line-height:1.2;text-align:center">${PIC[k]}</div>`:"";
+const ALL=LESSONS.flatMap(l=>l.items);
+const app=document.getElementById("app");
+function load(){try{return JSON.parse(localStorage.getItem("eesti2"))||{xp:0,done:{}}}catch(e){return{xp:0,done:{}}}}
+function save(){try{localStorage.setItem("eesti2",JSON.stringify(S))}catch(e){}}
+let S=load(),cur=null;S.miss=S.miss||{};S.lv=S.lv||{};S.sr=S.sr||{};S.n=S.n||0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const VO={mari:"Mari",albert:"Albert",vesta:"Vesta",kalev:"Kalev",meelis:"Meelis"};
+const voice=()=>VO[S.voice]?S.voice:"mari";
+const player=new Audio(),clips={};let turn=0;
+function device(t,slow){try{const u=new SpeechSynthesisUtterance(t);u.lang="et-EE";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("et"));if(v)u.voice=v;u.rate=slow?.6:1;speechSynthesis.speak(u)}catch(e){}}
+async function speak(t,slow,vk){
+  const my=++turn,speaker=vk||voice(),speed=slow?.7:1,key=speaker+speed+t;
+  player.pause();try{speechSynthesis.cancel()}catch(e){}
+  try{
+    if(!clips[key]){const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);
+      const r=await fetch("https://api.tartunlp.ai/text-to-speech/v2",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,speaker,speed}),signal:c.signal});
+      clearTimeout(timer);if(!r.ok)throw 0;clips[key]=URL.createObjectURL(await r.blob())}
+    if(my!==turn)return;
+    player.src=clips[key];await player.play();
+  }catch(e){if(my===turn&&e.name!=="NotAllowedError")device(t,slow)}
+}
+function setV(v){S.voice=v;save();speak("Tere, kuidas läheb?")}
+const vsel=()=>`<select class="vs" aria-label="Voice" onchange="setV(this.value)">${Object.keys(VO).map(k=>`<option value="${k}" ${voice()===k?"selected":""}>${VO[k]}</option>`).join("")}</select>`;
+const VB=o=>`<div class="vrow">${Object.keys(VO).map(k=>`<button class="spk vb" onclick="speak(cur.qs[cur.i${o}].speak,0,'${k}')">${VO[k]}</button>`).join("")}<button class="spk vb" onclick="fv(cur.qs[cur.i${o}].speak)">🌍 Real speakers (Forvo)</button></div>`;
+function fv(t){try{window.open("https://forvo.com/word/"+encodeURIComponent(t.toLowerCase().replace(/[.,!?]/g,"").trim().replace(/ /g,"_"))+"/#et","_blank","noopener")}catch(e){}}
+const SPK=`<button class="spk" onclick="speak(cur.qs[cur.i].speak)" aria-label="Listen">🔊</button><button class="spk" onclick="speak(cur.qs[cur.i].speak,1)" aria-label="Listen slowly">🐢</button>${VB("")}`;
+const norm=s=>s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+const fold=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function parts(L){const p=[];for(let i=0;i<L.items.length;i+=5)p.push(L.items.slice(i,i+5));if(p.length>1&&p[p.length-1].length<3){const t=p.pop();p[p.length-1]=p[p.length-1].concat(t)}return p}
+const level=L=>S.done[L.id]?parts(L).length:(S.lv[L.id]||0);
+function build(items,seen,teach,extra){
+  const mc=(c,k)=>{let d=[...new Set(shuffle(seen).map(x=>x[k]))].filter(v=>v!==c).slice(0,3);if(d.length<3)d=d.concat(shuffle(ALL).map(x=>x[k]).filter(v=>v!==c&&!d.includes(v))).slice(0,3);return shuffle([c,...d])};
+  const base=it=>({en:it.en,note:it.note,speak:it.et,a:it.et});
+  const meaning=it=>({...base(it),t:"mc",prompt:"What does this mean?",big:it.et,opts:mc(it.en,"en"),a:it.en});
+  const say=it=>({...base(it),t:"mc",prompt:"How do you say this in Estonian?",big:it.en,hide:1,opts:mc(it.et,"et")});
+  const q=[];
+  if(teach)for(let i=0;i<items.length;i+=2){const g=items.slice(i,i+2);g.forEach(it=>q.push({...base(it),t:"teach",prompt:"New word or phrase",big:it.et}));shuffle(g).forEach(it=>q.push(meaning(it)))}
+  else shuffle(items).forEach(it=>q.push(meaning(it)));
+  if(items.length>2)q.push({t:"match",prompt:"Match the pairs",big:"",pairs:shuffle(items).slice(0,4)});
+  shuffle(items).slice(0,3).forEach(it=>q.push(say(it)));
+  (extra||[]).forEach(x=>q.push({t:"mc",...x}));
+  shuffle(items).slice(0,4).forEach((it,n)=>{const w=it.et.split(" ");
+    if(w.length>1){const dis=shuffle(seen.flatMap(x=>x.et.split(" "))).filter(x=>!w.includes(x)).slice(0,2);q.push({...base(it),t:"build",prompt:"Build the sentence",big:it.en,hide:1,tiles:shuffle(w.concat(dis))})}
+    else q.push({...base(it),t:"type",prompt:n%2?"Type what you hear":"Type this in Estonian",big:n%2?"":it.en,listen:n%2,hide:1})});
+  shuffle(items.filter(x=>PIC[x.et])).slice(0,2).forEach(it=>q.push({...base(it),t:"mc",prompt:"What is this in Estonian?",big:pic(it.et),hide:1,opts:mc(it.et,"et")}));
+  const sp=shuffle(items)[0];q.push({...base(sp),t:"say",prompt:"Say it aloud in Estonian",big:sp.en,hide:1});
+  return q;
+}
+const day=d=>{const x=new Date();x.setDate(x.getDate()-(d||0));return x.toDateString()};
+const streak=()=>S.last===day()||S.last===day(1)?S.streak:0;
+function home(){const nm=dueList().length;
+  cur=null;
+  app.innerHTML=`<header class="top"><h1>Eesti keel</h1><div class="xp">🔥 ${streak()} · ⭐ ${S.xp} XP</div></header><div class="stripe"><i></i><i></i><i></i></div>
+  <p class="sub">🎙️ Voice: ${vsel()}</p><p class="sub">Today: ${S.last===day()?S.today:0} / 30 XP. ${Object.keys(S.done).length} of ${LESSONS.length} units completed.</p>
+  ${nm?`<button class="go" style="margin:0 0 14px" onclick="review()">Review ${nm} due word${nm>1?"s":""}</button>`:""}<p class="sub">Level ${1+Math.floor(S.xp/100)} · ${100-S.xp%100} XP to the next · ${Object.keys(S.sr).length} words practised<br>Badges: ${badges()}</p><p><button class="spk" onclick="write(0)">✍️ Writing practice</button> <button class="spk" onclick="exam()">🎓 A1 check</button> ${S.exam?`Best: ${S.exam}%`:""}</p><div class="path">${LESSONS.map((L,i)=>`<button class="lesson ${S.done[L.id]?"done":""}" onclick="start(${i})"><span class="ic">${L.icon}</span><span class="tx"><b>${L.title}</b><small>${L.sub} · lesson ${Math.min(level(L)+1,parts(L).length)} of ${parts(L).length}</small></span><span class="st">${S.done[L.id]?"✓":"Start"}</span></button>`).join("")}</div>
+  <p><button class="spk" onclick="backup()">Back up progress</button> <button class="spk" onclick="restore()">Restore</button></p><textarea id="bk" class="inp" aria-label="Backup code" hidden></textarea><p class="hint">Voices are synthetic, from the University of Tartu’s Neurokõne (needs internet). Without a connection, your device’s Estonian voice is used if it has one.</p>`;
+}
+function run(L,qs){cur={L,qs,i:0,hearts:5,ok:0,total:qs.length,lock:false,sel:[]};show()}
+function review(){const items=shuffle(dueList()).map(k=>ALL.find(x=>x.et===k)).filter(Boolean).slice(0,8);if(!items.length){S.miss={};save();return home()}run({id:"review"},build(items,items,false))}
+function start(i,skip){const L=LESSONS[i],p=parts(L),n=level(L)%p.length;
+  if(L.intro&&!n&&!skip){app.innerHTML=`<div class="bar"><button class="x" onclick="home()" aria-label="Back">✕</button></div><div class="intro"><h2>${L.title}</h2>${L.intro}</div><button class="go" onclick="start(${i},1)">Start lesson</button>`;return}
+  const qs=build(p[n],p.slice(0,n+1).flat(),true,n?[]:L.extra),k=L.talk;
+  if(k&&n===p.length-1)qs.push({t:"talk",prompt:"Listen and read",big:"",k},...k.qs.map(([big,...o])=>({t:"mc",prompt:"About the text",big,opts:o,a:o[0]})));
+  run(L,qs)}
+function match(q){cur.m={et:null,en:null,left:q.pairs.length};
+  const col=k=>shuffle(q.pairs.map((p,j)=>j)).map(j=>`<button class="opt" data-k="${k}" data-j="${j}" onclick="mt(this)">${q.pairs[j][k]}</button>`).join("");
+  return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="opts">${col("et")}</div><div class="opts">${col("en")}</div></div>`}
+function mt(b){const m=cur.m,k=b.dataset.k,q=cur.qs[cur.i];
+  document.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.classList.remove("bad"));
+  if(m[k])m[k].style.borderColor="";m[k]=b;b.style.borderColor="var(--acc)";
+  if(k==="et")speak(q.pairs[b.dataset.j].et);
+  if(!m.et||!m.en)return;
+  const good=m.et.dataset.j===m.en.dataset.j;
+  [m.et,m.en].forEach(x=>{x.style.borderColor="";x.classList.add(good?"ok":"bad");if(good)x.disabled=true});
+  m.et=m.en=null;
+  if(good&&!--m.left){const c=cur;setTimeout(()=>{if(cur===c){c.ok++;c.i++;show()}},600)}}
+function write(n){const[task,model]=WRITE[n%WRITE.length];
+  app.innerHTML=`<div class="bar"><button class="x" onclick="home()" aria-label="Back">✕</button></div><p>${task}</p><textarea class="inp" rows="4" aria-label="Your answer"></textarea><p><button class="spk" onclick="this.nextElementSibling.hidden=false">Show model answer</button><span hidden><br><b>${model}</b><br>Compare the endings and word order. Other answers can be right too.</span></p><button class="go" onclick="write(${n+1})">Next task</button>`}
+function exam(){const items=shuffle(ALL).slice(0,20),qs=items.map((it,i)=>{const opts=shuffle([it.en,...shuffle([...new Set(ALL.map(x=>x.en))].filter(v=>v!==it.en)).slice(0,3)]);return{t:"mc",prompt:i%2?"Listen: what does it mean?":"What does this mean?",big:i%2?"":it.et,listen:i%2,speak:it.et,en:it.en,a:it.en,opts}});
+  run({id:"exam"},qs);cur.hearts=99}
+function next(){cur.ok++;cur.i++;show()}
+function line(j){const l=cur.qs[cur.i].k.lines[j];speak(l[1],0,l[0]==="You"||l[0]==="Jaan"?"albert":"mari")}
+let mr=null;
+async function record(){const b=document.getElementById("rec");if(mr&&mr.state==="recording")return mr.stop();
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),bits=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>bits.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.textContent="🎙️ Again";const m=document.getElementById("mine");if(m)m.innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(bits,{type:mr.mimeType}))}"></audio>`};
+    mr.start();b.textContent="⏹️ Stop"}catch(e){b.textContent="Microphone unavailable, just say it aloud"}}
+function reveal(){if(mr&&mr.state==="recording")mr.stop();const q=cur.qs[cur.i];speak(q.a);
+  document.querySelector(".go").outerHTML=`<p style="font-size:24px"><b>${q.a}</b> <button class="spk" onclick="speak(cur.qs[cur.i].a)">🔊</button></p><button class="go" onclick="next()">I said it well</button><button class="go alt" onclick="res(false,cur.qs[cur.i]);document.querySelectorAll('#app>.go').forEach(b=>b.remove())">Practise again later</button>`}
+const GAP=[0,1,3,7,14,30];
+function srs(k,good){const r=S.sr[k]||{b:0,due:0};if(!good){r.b=0;r.due=Date.now()}else if(Date.now()>=r.due){r.b=Math.min(r.b+1,5);r.due=new Date().setHours(0,0,0,0)+GAP[r.b]*864e5}S.sr[k]=r}
+const dueList=()=>[...new Set(Object.keys(S.miss).concat(Object.keys(S.sr).filter(k=>S.sr[k].due<=Date.now())))];
+const badges=()=>[["🌱 First lesson",S.n>0],["📚 10 lessons",S.n>=10],["🏔️ 30 lessons",S.n>=30],["🔥 7 day streak",S.streak>=7],["🗣️ 100 words",Object.keys(S.sr).length>=100],["🏆 All units",LESSONS.every(l=>S.done[l.id])]].filter(b=>b[1]).map(b=>b[0]).join(" · ")||"none yet";
+function backup(){const t=document.getElementById("bk");t.hidden=false;t.value=JSON.stringify(S);t.select()}
+function restore(){const t=document.getElementById("bk");if(t.hidden){t.hidden=false;t.value="";t.placeholder="Paste your backup here, then press Restore again";return}
+  try{const d=JSON.parse(t.value);if(!d.done||typeof d.xp!=="number")throw 0;S=Object.assign({miss:{},lv:{},sr:{},n:0},d);save();home()}catch(e){t.value="";t.placeholder="That is not a valid backup"}}
+function show(){
+  if(cur.hearts<=0)return fail();
+  if(cur.i>=cur.qs.length)return finish();
+  const q=cur.qs[cur.i];cur.lock=false;cur.sel=[];
+  if(!q.shown)q.shown=shuffle(q.opts||[]);
+  const spk=q.speak&&!q.hide?SPK:"";
+  let body="";
+  if(q.t==="teach")body=`${pic(q.speak)}<p style="font-size:24px;margin:0 0 8px"><b>${q.en}</b></p>${q.note?`<p>${q.note}</p>`:""}<button class="go" onclick="next()">Got it</button>`;
+  if(q.t==="match")body=match(q);
+  if(q.t==="talk")body=q.k.lines.map(([w,et,en],j)=>`<p><b>${w}:</b> <span class="${q.k.hide?"tr":""}" ${q.k.hide?"hidden":""}>${et}</span> <button class="spk" onclick="line(${j})">🔊</button><br><small class="tr" hidden>${en}</small></p>`).join("")+`<button class="spk" onclick="document.querySelectorAll('.tr').forEach(e=>e.hidden=!e.hidden)">Show text</button><button class="go" onclick="next()">Answer questions</button>`;
+  if(q.t==="say")body=`<p><button class="spk" id="rec" onclick="record()">🎙️ Record</button> <span id="mine"></span></p><button class="go" onclick="reveal()">Show answer</button>`;
+  if(q.t==="mc")body=`<div class="opts">${q.shown.map((o,k)=>`<button class="opt" onclick="pick(${k})">${o}</button>`).join("")}</div>`;
+  if(q.t==="type")body=`<input id="inp" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')chk()"><div class="acc">${["õ","ä","ö","ü"].map(c=>`<button onclick="ins('${c}')">${c}</button>`).join("")}</div><button class="go" onclick="chk()">Check</button>`;
+  if(q.t==="build")body=`<div class="ans" id="ans"></div><div class="bank" id="bank"></div><button class="go" onclick="chk()">Check</button>`;
+  app.innerHTML=`<div class="bar"><button class="x" onclick="home()" aria-label="Quit">✕</button><div class="prog"><i style="width:${cur.ok/cur.total*100}%"></i></div>${vsel()}<div class="hearts">❤️ ${cur.hearts}</div></div>
+  <p class="pr">${q.prompt}</p><div class="big">${q.big}${q.listen?SPK:spk}</div>${body}<div id="fb"></div>`;
+  if(q.t==="build")tiles();
+  if(q.t==="type")document.getElementById("inp").focus();
+  if(q.listen||q.t==="teach"||(q.t==="mc"&&!q.hide))speak(q.speak);
+}
+function ins(c){const i=document.getElementById("inp");if(i&&!i.disabled){i.value+=c;i.focus()}}
+function tiles(){
+  const q=cur.qs[cur.i];
+  document.getElementById("ans").innerHTML=cur.sel.map(k=>`<button class="tile" onclick="tog(${k})">${q.tiles[k]}</button>`).join("");
+  document.getElementById("bank").innerHTML=q.tiles.map((w,k)=>`<button class="tile" ${cur.sel.includes(k)?"disabled":""} onclick="tog(${k})">${w}</button>`).join("");
+}
+function tog(k){if(cur.lock)return;const i=cur.sel.indexOf(k);if(i>=0)cur.sel.splice(i,1);else cur.sel.push(k);tiles()}
+function pick(k){
+  if(cur.lock)return;
+  const q=cur.qs[cur.i];
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.shown[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+  res(q.shown[k]===q.a,q);
+}
+function chk(){
+  if(cur.lock)return;
+  const q=cur.qs[cur.i];let good,warn="";
+  if(q.t==="type"){
+    const i=document.getElementById("inp"),v=i.value;if(!norm(v))return;
+    i.disabled=true;
+    good=norm(v)===norm(q.a);
+    if(!good&&fold(v)===fold(q.a)){good=true;warn=`Right word, but watch the letters: <b>${q.a}</b>`}
+    i.classList.add(good?"ok":"bad");
+  }else{
+    if(!cur.sel.length)return;
+    good=cur.sel.map(k=>q.tiles[k]).join(" ")===q.a;
+    document.querySelectorAll(".tile").forEach(b=>b.disabled=true);
+  }
+  document.querySelector(".go").remove();
+  res(good,q,warn);
+}
+function res(good,q,warn){
+  cur.lock=true;
+  if(good)cur.ok++;else{cur.hearts--;cur.qs.push({...q,shown:null});cur.total++}
+  if(q.speak){srs(q.speak,good);if(good){if(cur.L.id==="review")delete S.miss[q.speak]}else S.miss[q.speak]=(S.miss[q.speak]||0)+1;save()}
+  cur.i++;
+  if(q.speak)speak(q.speak);
+  const mean=q.t!=="mc"?`<p><b>${q.a}</b> means “${q.en}”</p>`:"";
+  document.getElementById("fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${good?"Correct!":"Not quite"}</b>${warn?`<p>${warn}</p>`:""}${!good&&q.t==="mc"?`<p>Correct answer: <b>${q.a}</b></p>`:""}${!good&&q.t!=="mc"?`<p>Correct answer: <b>${q.a}</b></p>`:""}${mean}${q.note?`<p>${q.note}</p>`:""}${q.speak?`<p><button class="spk" onclick="speak(cur.qs[cur.i-1].speak)" aria-label="Hear again">🔊 Again</button> <button class="spk" onclick="speak(cur.qs[cur.i-1].speak,1)" aria-label="Hear slowly">🐢 Slow</button></p>${VB("-1")}`:""}<button class="go" onclick="show()">Continue</button></div>`;
+  document.querySelector(".fb .go").focus();
+}
+function finish(){
+  if(cur.L.id==="exam"){const pc=Math.round(2000/cur.qs.length);S.exam=Math.max(S.exam||0,pc);S.xp+=Math.round(pc/5);save();
+    app.innerHTML=`<div class="end"><h2>A1 check: ${pc}%</h2><p>First-try score on words and listening.</p><button class="go" onclick="home()">Back to units</button></div>`;return}
+  const L=cur.L,rv=L.id==="review",first=!rv&&!S.done[L.id],gain=(rv?5:10)+cur.hearts+(first?5+Math.min(S.n,20):0);S.n++;
+  if(!rv&&!S.done[L.id]){S.lv[L.id]=(S.lv[L.id]||0)+1;if(S.lv[L.id]>=parts(L).length)S.done[L.id]=1}
+  if(S.last!==day()){S.streak=streak()+1;S.last=day();S.today=0}
+  S.today+=gain;S.xp+=gain;save();
+  app.innerHTML=`<div class="end"><div class="em">🎉</div><h2>Lesson complete!</h2><p>+${gain} XP · 🔥 ${S.streak} day streak · hearts left: ${cur.hearts}</p><button class="go" onclick="home()">Back to units</button></div>`;
+}
+function fail(){
+  const i=LESSONS.indexOf(cur.L);
+  app.innerHTML=`<div class="end"><div class="em">💔</div><h2>Out of hearts</h2><p>No worries, repetition is how this works.</p><button class="go" onclick="${i<0?"review()":"start("+i+")"}">Try again</button><button class="go alt" onclick="home()">Back to units</button></div>`;
+}
+home();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

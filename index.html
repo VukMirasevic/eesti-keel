@@ -71,6 +71,7 @@ h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em}
 <body>
 <div id="app"></div>
 <script src="a2.js"></script>
+<script src="b.js"></script>
 <script>
 const D=s=>s.split(";").map(x=>{const[p,q,n]=x.split("|");return{et:p.trim(),en:q.trim(),note:n}});
 const LESSONS=[
@@ -128,8 +129,14 @@ U("appt","🗓️","Appointments","Ma soovin aega broneerida|I would like to boo
  {...T("Clerk|Tere! Kas reede sobib?|Hello! Does Friday suit you?;You|Kahjuks ei sobi.|Unfortunately it does not.;Clerk|Aga esmaspäev kell kümme?|What about Monday at ten?;You|Jah, kell kümme sobib.|Yes, ten o’clock works.",["Which day does not work?|Friday|Monday|Sunday","When is the appointment?|Monday at ten|Friday at ten|Monday at two"]),hide:1});
 const WRITE=[["Your friend invites you out today. Write that you cannot come.","Kahjuks ma ei saa täna tulla."],["Write a message saying you are running late and will arrive at six.","Tere! Ma hilinen. Ma tulen kell kuus."],["Introduce yourself: name, where you live, and one thing you like.","Minu nimi on Jaan. Ma elan Tartus. Mulle meeldib muusika."],["Form: write your answer to “Kus te elate?” as a full sentence.","Ma elan Tartus."]];
 const PIC={"õun":"🍎","leib":"🍞","piim":"🥛","vesi":"💧","kohv":"☕","juust":"🧀","liha":"🥩","kala":"🐟","kartul":"🥔","supp":"🍲","kass":"🐈","koer":"🐕","raamat":"📖","auto":"🚗","maja":"🏠","päike":"☀️","vihm":"🌧️","lumi":"❄️","tuul":"💨","särk":"👔","püksid":"👖","kleit":"👗","jope":"🧥","kingad":"👞","müts":"🧢","sokid":"🧦","käsi":"✋","jalg":"🦵","silm":"👁️","kõrv":"👂","nina":"👃","suu":"👄","hammas":"🦷","buss":"🚌","tramm":"🚋","rong":"🚆","lennuk":"✈️","jalgratas":"🚲","pilet":"🎫","voodi":"🛏️","tool":"🪑","aken":"🪟","uks":"🚪","arst":"🧑‍⚕️","muusika":"🎵","jalgpall":"⚽"};
-const pic=k=>PIC[k]?`<div style="font-size:96px;line-height:1.2;text-align:center">${PIC[k]}</div>`:"";
-(window.MORE||[]).forEach(([lv,id,icon,title,items,k,intro])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});const u=LESSONS[LESSONS.length-1];u.level=lv;u.intro=intro;u.sub=k?"With a dialogue or text":lv+" topic"});
+const WIKI=Object.fromEntries("kell:Clock õun:Apple leib:Bread piim:Milk vesi:Water kohv:Coffee tee:Tea juust:Cheese liha:Meat kala:Fish kartul:Potato supp:Soup muna:Egg_as_food või:Butter sool:Salt suhkur:Sugar mahl:Juice kass:Cat koer:Dog raamat:Book auto:Car maja:House päike:Sun vihm:Rain lumi:Snow särk:Shirt püksid:Trousers kleit:Dress jope:Jacket kingad:Shoe müts:Cap sokid:Sock käsi:Hand jalg:Human_leg silm:Human_eye kõrv:Ear nina:Human_nose suu:Human_mouth hammas:Tooth buss:Bus tramm:Tram rong:Train lennuk:Airplane jalgratas:Bicycle voodi:Bed tool:Chair aken:Window uks:Door laud:Table_(furniture) pood:Retail jaam:Train_station lennujaam:Airport pank:Bank kool:School haigla:Hospital raamatukogu:Library turg:Marketplace kirik:Church_(building) park:Park külmkapp:Refrigerator pliit:Kitchen_stove pesumasin:Washing_machine diivan:Couch pann:Frying_pan nuga:Knife pagas:Baggage pass:Passport hotell:Hotel kukk:Chicken lind:Bird mets:Forest meri:Sea järv:Lake jõgi:River saar:Island sild:Bridge loss:Castle".split(" ").map(x=>x.split(":")));
+const pic=(k,credit)=>PIC[k]||WIKI[k]?`<div class="ph" data-w="${WIKI[k]||""}" data-c="${credit?1:""}" style="width:100%;font-size:120px;line-height:1.3;text-align:center">${PIC[k]||"🖼️"}</div>`:"";
+const photos={};
+async function fill(){for(const el of document.querySelectorAll(".ph[data-w]")){const w=el.dataset.w;if(!w)continue;
+  try{photos[w]=photos[w]||await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+w)).json();const p=photos[w];if(!p.thumbnail)continue;
+    const im=new Image();im.alt="";im.style.cssText="max-width:100%;height:240px;object-fit:contain;border-radius:16px";
+    im.onload=()=>{el.replaceChildren(im);el.style.fontSize="14px";if(el.dataset.c){const a=document.createElement("a");a.href=p.content_urls.desktop.page;a.target="_blank";a.textContent="Photo: Wikipedia";a.style.cssText="display:block;color:var(--mute)";el.append(a)}};im.src=p.thumbnail.source}catch(e){}}}
+(window.MORE||[]).forEach(([lv,id,icon,title,items,k,intro])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});const u=LESSONS[LESSONS.length-1];u.level=lv;u.intro=intro;if(u.talk&&id==="b1long")u.talk.hide=1;u.sub=k?"With a dialogue or text":lv+" topic"});
 const ALL=LESSONS.flatMap(l=>l.items);
 const lvl=()=>S.tab||"A1";
 function setTab(t){S.tab=t;save();home()}
@@ -186,7 +193,7 @@ function home(){const nm=dueList().length;
   cur=null;
   app.innerHTML=`<header class="top"><h1>Eesti keel</h1><div class="xp">🔥 ${streak()} · ⭐ ${S.xp} XP</div></header><div class="stripe"><i></i><i></i><i></i></div>
   <p class="sub">🎙️ Voice: ${vsel()}</p><p class="sub">Today: ${S.last===day()?S.today:0} / 30 XP. ${Object.keys(S.done).length} of ${LESSONS.length} units completed.</p>
-  ${nm?`<button class="go" style="margin:0 0 14px" onclick="review()">Review ${nm} due word${nm>1?"s":""}</button>`:""}<p class="sub">Level ${1+Math.floor(S.xp/100)} · ${100-S.xp%100} XP to the next · ${Object.keys(S.sr).length} words practised<br>Badges: ${badges()}</p><p><button class="spk" onclick="write(0)">✍️ Writing practice</button> <button class="spk" onclick="exam()">🎓 ${lvl()} check</button> ${S[lvl()==="A2"?"exam2":"exam"]?`Best: ${S[lvl()==="A2"?"exam2":"exam"]}%`:""}</p><p>${["A1","A2"].map(t=>`<button class="spk" aria-pressed="${t===lvl()}" style="${t===lvl()?"border-color:var(--acc);font-weight:700":""}" onclick="setTab('${t}')">${t}</button>`).join(" ")}</p><div class="path">${LESSONS.map((L,i)=>(L.level||"A1")!==lvl()?"":`<button class="lesson ${S.done[L.id]?"done":""}" onclick="start(${i})"><span class="ic">${L.icon}</span><span class="tx"><b>${L.title}</b><small>${L.sub} · lesson ${Math.min(level(L)+1,parts(L).length)} of ${parts(L).length}</small></span><span class="st">${S.done[L.id]?"✓":"Start"}</span></button>`).join("")}</div>
+  ${nm?`<button class="go" style="margin:0 0 14px" onclick="review()">Review ${nm} due word${nm>1?"s":""}</button>`:""}<p class="sub">Level ${1+Math.floor(S.xp/100)} · ${100-S.xp%100} XP to the next · ${Object.keys(S.sr).length} words practised<br>Badges: ${badges()}</p><p><button class="spk" onclick="write(0)">✍️ Writing practice</button> <button class="spk" onclick="exam()">🎓 ${lvl()} check</button> ${S[examKey(lvl())]?`Best: ${S[examKey(lvl())]}%`:""}</p><p>${["A1","A2","B1","B2"].map(t=>`<button class="spk" aria-pressed="${t===lvl()}" style="${t===lvl()?"border-color:var(--acc);font-weight:700":""}" onclick="setTab('${t}')">${t}</button>`).join(" ")}</p><div class="path">${LESSONS.map((L,i)=>(L.level||"A1")!==lvl()?"":`<button class="lesson ${S.done[L.id]?"done":""}" onclick="start(${i})"><span class="ic">${L.icon}</span><span class="tx"><b>${L.title}</b><small>${L.sub} · lesson ${Math.min(level(L)+1,parts(L).length)} of ${parts(L).length}</small></span><span class="st">${S.done[L.id]?"✓":"Start"}</span></button>`).join("")}</div>
   <p><button class="spk" onclick="backup()">Back up progress</button> <button class="spk" onclick="restore()">Restore</button></p><textarea id="bk" class="inp" aria-label="Backup code" hidden></textarea><p class="hint">Voices are synthetic, from the University of Tartu’s Neurokõne (needs internet). Without a connection, your device’s Estonian voice is used if it has one.</p>`;
 }
 function run(L,qs){cur={L,qs,i:0,hearts:5,ok:0,total:qs.length,lock:false,sel:[]};show()}
@@ -209,12 +216,14 @@ function mt(b){const m=cur.m,k=b.dataset.k,q=cur.qs[cur.i];
   m.et=m.en=null;
   if(good&&!--m.left){const c=cur;setTimeout(()=>{if(cur===c){c.ok++;c.i++;show()}},600)}}
 const WRITE2=[["Write to a friend about what you did last weekend (two sentences).","Eelmisel nädalavahetusel käisin ma Tartus. Seal oli väga tore."],["Email your boss: you are ill and cannot come to work today.","Tere! Ma olen haige ja ei saa täna tööle tulla."],["Ask a landlord whether the flat is free and when you can view it.","Tere! Kas korter on veel vaba? Millal saab seda vaadata?"],["Give your opinion of a film and say why.","Minu meelest oli film igav, sest see oli liiga pikk."]];
-function write(n){const W=lvl()==="A2"?WRITE2:WRITE,[task,model]=W[n%W.length];
+const W3={B1:[["Write to your landlord about a problem and say what you would like done.","Tere! Meie dušš on juba kolm päeva katki. Kas te saaksite selle sel nädalal ära parandada?"],["Describe something you would have done differently.","Kui ma oleksin varem alustanud, oleksin nüüd paremini rääkinud."]],B2:[["Give both sides of remote work, then your view.","Ühelt poolt säästab kaugtöö aega, teisalt võib see tekitada üksindust. Kokkuvõttes eelistan valikuvõimalust."],["Argue for or against free public transport.","Minu arvates on tasuta ühistransport hea lahendus, sest see vähendab saastamist."]]};
+function write(n){const W=W3[lvl()]||(lvl()==="A2"?WRITE2:WRITE),[task,model]=W[n%W.length];
   app.innerHTML=`<div class="bar"><button class="x" onclick="home()" aria-label="Back">✕</button></div><p>${task}</p><textarea class="inp" rows="4" aria-label="Your answer"></textarea><p><button class="spk" onclick="this.nextElementSibling.hidden=false">Show model answer</button><span hidden><br><b>${model}</b><br>Compare the endings and word order. Other answers can be right too.</span></p><button class="go" onclick="write(${n+1})">Next task</button>`}
+const examKey=l=>l==="A1"?"exam":l==="A2"?"exam2":"exam"+l;
 function exam(){const items=shuffle(LESSONS.filter(l=>(l.level||"A1")===lvl()).flatMap(l=>l.items)).slice(0,30),qs=items.map((it,i)=>{const opts=shuffle([it.en,...shuffle([...new Set(ALL.map(x=>x.en))].filter(v=>v!==it.en)).slice(0,3)]);return{t:"mc",prompt:i%2?"Listen: what does it mean?":"What does this mean?",big:i%2?"":it.et,listen:i%2,speak:it.et,en:it.en,a:it.en,opts}});
   run({id:"exam",level:lvl()},qs);cur.hearts=99}
 function next(){cur.ok++;cur.i++;show()}
-function line(j){const l=cur.qs[cur.i].k.lines[j];speak(l[1],0,l[0]==="You"||l[0]==="Jaan"||l[0]==="Patient"?"albert":"mari")}
+function line(j){const l=cur.qs[cur.i].k.lines[j];speak(l[1],0,l[0]==="You"||l[0]==="Jaan"||l[0]==="Patient"||l[0]==="Peeter"||l[0]==="Applicant"?"albert":"mari")}
 let mr=null;
 async function record(){const b=document.getElementById("rec");if(mr&&mr.state==="recording")return mr.stop();
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),bits=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>bits.push(e.data);
@@ -236,7 +245,7 @@ function show(){
   if(!q.shown)q.shown=shuffle(q.opts||[]);
   const spk=q.speak&&!q.hide?SPK:"";
   let body="";
-  if(q.t==="teach")body=`${pic(q.speak)}<p style="font-size:24px;margin:0 0 8px"><b>${q.en}</b></p>${q.note?`<p>${q.note}</p>`:""}<button class="go" onclick="next()">Got it</button>`;
+  if(q.t==="teach")body=`${pic(q.speak,1)}<p style="font-size:24px;margin:0 0 8px"><b>${q.en}</b></p>${q.note?`<p>${q.note}</p>`:""}<button class="go" onclick="next()">Got it</button>`;
   if(q.t==="match")body=match(q);
   if(q.t==="talk")body=q.k.lines.map(([w,et,en],j)=>`<p><b>${w}:</b> <span class="${q.k.hide?"tr":""}" ${q.k.hide?"hidden":""}>${et}</span> <button class="spk" onclick="line(${j})">🔊</button><br><small class="tr" hidden>${en}</small></p>`).join("")+`<button class="spk" onclick="document.querySelectorAll('.tr').forEach(e=>e.hidden=!e.hidden)">Show text</button><button class="go" onclick="next()">Answer questions</button>`;
   if(q.t==="say")body=`<p><button class="spk" id="rec" onclick="record()">🎙️ Record</button> <span id="mine"></span></p><button class="go" onclick="reveal()">Show answer</button>`;
@@ -245,6 +254,7 @@ function show(){
   if(q.t==="build")body=`<div class="ans" id="ans"></div><div class="bank" id="bank"></div><button class="go" onclick="chk()">Check</button>`;
   app.innerHTML=`<div class="bar"><button class="x" onclick="home()" aria-label="Quit">✕</button><div class="prog"><i style="width:${cur.ok/cur.total*100}%"></i></div>${vsel()}<div class="hearts">❤️ ${cur.hearts}</div></div>
   <p class="pr">${q.prompt}</p><div class="big">${q.big}${q.listen?SPK:spk}</div>${body}<div id="fb"></div>`;
+  fill();
   if(q.t==="build")tiles();
   if(q.t==="type")document.getElementById("inp").focus();
   if(q.listen||q.t==="teach"||(q.t==="mc"&&!q.hide))speak(q.speak);
@@ -290,7 +300,7 @@ function res(good,q,warn){
   document.querySelector(".fb .go").focus();
 }
 function finish(){
-  if(cur.L.id==="exam"){const pc=Math.round(100*cur.ok/cur.qs.length);const key=cur.L.level==="A2"?"exam2":"exam";S[key]=Math.max(S[key]||0,pc);S.xp+=Math.round(pc/5);save();
+  if(cur.L.id==="exam"){const pc=Math.round(100*cur.ok/cur.qs.length);const key=examKey(cur.L.level);S[key]=Math.max(S[key]||0,pc);S.xp+=Math.round(pc/5);save();
     app.innerHTML=`<div class="end"><h2>${cur.L.level} check: ${pc}%</h2><p>First-try score on words and listening.</p><button class="go" onclick="home()">Back to units</button></div>`;return}
   const L=cur.L,rv=L.id==="review",first=!rv&&!S.done[L.id],gain=(rv?5:10)+cur.hearts+(first?5+Math.min(S.n,20):0);S.n++;
   if(!rv&&!S.done[L.id]){S.lv[L.id]=(S.lv[L.id]||0)+1;if(S.lv[L.id]>=parts(L).length)S.done[L.id]=1}

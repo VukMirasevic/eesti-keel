@@ -145,7 +145,7 @@ function load(){try{return JSON.parse(localStorage.getItem("eesti2"))||{xp:0,don
 function save(){try{localStorage.setItem("eesti2",JSON.stringify(S))}catch(e){}}
 let S=load(),cur=null;S.miss=S.miss||{};S.lv=S.lv||{};S.sr=S.sr||{};S.n=S.n||0;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const VO={mari:"Mari",albert:"Albert",vesta:"Vesta",kalev:"Kalev",meelis:"Meelis"};
+const VO={mari:"Katriin",vesta:"Marit",albert:"Heikko",kalev:"Robin"};
 const voice=()=>VO[S.voice]?S.voice:"mari";
 const player=new Audio(),clips={};let turn=0;
 function device(t,slow){try{const u=new SpeechSynthesisUtterance(t);u.lang="et-EE";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("et"));if(v)u.voice=v;u.rate=slow?.6:1;speechSynthesis.speak(u)}catch(e){}}

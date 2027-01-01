@@ -1,4 +1,3 @@
-delete VO.meelis;Object.assign(VO,{mari:"Katriin",vesta:"Marit",albert:"Heikko",kalev:"Robin"});
 const cast=["mari","albert","vesta","kalev"];
 line=function(j){const k=cur.qs[cur.i].k,l=k.lines[j],names=[...new Set(k.lines.map(x=>x[0]))];speak(l[1],0,Object.keys(VO).find(v=>VO[v]===l[0])||cast[names.indexOf(l[0])%4])};
 function back(i){document.getElementById("look")?.remove();if(!cur||i<0)return;const q=cur.qs[i];

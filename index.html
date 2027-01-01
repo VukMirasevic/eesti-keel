@@ -129,7 +129,7 @@ U("appt","🗓️","Appointments","Ma soovin aega broneerida|I would like to boo
 const WRITE=[["Your friend invites you out today. Write that you cannot come.","Kahjuks ma ei saa täna tulla."],["Write a message saying you are running late and will arrive at six.","Tere! Ma hilinen. Ma tulen kell kuus."],["Introduce yourself: name, where you live, and one thing you like.","Minu nimi on Jaan. Ma elan Tartus. Mulle meeldib muusika."],["Form: write your answer to “Kus te elate?” as a full sentence.","Ma elan Tartus."]];
 const PIC={"õun":"🍎","leib":"🍞","piim":"🥛","vesi":"💧","kohv":"☕","juust":"🧀","liha":"🥩","kala":"🐟","kartul":"🥔","supp":"🍲","kass":"🐈","koer":"🐕","raamat":"📖","auto":"🚗","maja":"🏠","päike":"☀️","vihm":"🌧️","lumi":"❄️","tuul":"💨","särk":"👔","püksid":"👖","kleit":"👗","jope":"🧥","kingad":"👞","müts":"🧢","sokid":"🧦","käsi":"✋","jalg":"🦵","silm":"👁️","kõrv":"👂","nina":"👃","suu":"👄","hammas":"🦷","buss":"🚌","tramm":"🚋","rong":"🚆","lennuk":"✈️","jalgratas":"🚲","pilet":"🎫","voodi":"🛏️","tool":"🪑","aken":"🪟","uks":"🚪","arst":"🧑‍⚕️","muusika":"🎵","jalgpall":"⚽"};
 const pic=k=>PIC[k]?`<div style="font-size:96px;line-height:1.2;text-align:center">${PIC[k]}</div>`:"";
-(window.MORE||[]).forEach(([lv,id,icon,title,items,k])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});LESSONS[LESSONS.length-1].level=lv});
+(window.MORE||[]).forEach(([lv,id,icon,title,items,k,intro])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});const u=LESSONS[LESSONS.length-1];u.level=lv;u.intro=intro;u.sub=k?"With a dialogue or text":lv+" topic"});
 const ALL=LESSONS.flatMap(l=>l.items);
 const lvl=()=>S.tab||"A1";
 function setTab(t){S.tab=t;save();home()}

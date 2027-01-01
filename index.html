@@ -136,7 +136,7 @@ async function fill(){for(const el of document.querySelectorAll(".ph[data-w]")){
   try{photos[w]=photos[w]||await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+w)).json();const p=photos[w];if(!p.thumbnail)continue;
     const im=new Image();im.alt="";im.style.cssText="max-width:100%;height:240px;object-fit:contain;border-radius:16px";
     im.onload=()=>{el.replaceChildren(im);el.style.fontSize="14px";if(el.dataset.c){const a=document.createElement("a");a.href=p.content_urls.desktop.page;a.target="_blank";a.textContent="Photo: Wikipedia";a.style.cssText="display:block;color:var(--mute)";el.append(a)}};im.src=p.thumbnail.source}catch(e){}}}
-(window.MORE||[]).forEach(([lv,id,icon,title,items,k,intro])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});const u=LESSONS[LESSONS.length-1];u.level=lv;u.intro=intro;if(u.talk&&id==="b1long")u.talk.hide=1;u.sub=k?"With a dialogue or text":lv+" topic"});
+(window.MORE||[]).forEach(([lv,id,icon,title,items,k,intro])=>{U(id,icon,title,items,k&&{lines:k[0].map(x=>x.split("|")),qs:k[1]});const u=LESSONS[LESSONS.length-1];u.level=lv;u.intro=intro;if(u.talk&&(id==="b1long"||id==="b1hist"))u.talk.hide=1;u.sub=k?"With a dialogue or text":lv+" topic"});
 const ALL=LESSONS.flatMap(l=>l.items);
 const lvl=()=>S.tab||"A1";
 function setTab(t){S.tab=t;save();home()}

@@ -35,3 +35,21 @@ show=function(){prevShow();const q=cur.qs[cur.i],bar=document.querySelector("#ap
   if(cur.i&&cur.L.id!=="exam"&&cur.L.id!=="sec")bar.insertAdjacentHTML("afterend",`<button class="spk" onclick="back(cur.i-1)">‹ Look back</button>`);
   if(q.speak&&(["type","build","say"].includes(q.t)&&!q.listen||q.t==="mc"&&q.hide&&!String(q.big).includes("<"))){bar.insertAdjacentHTML("afterend",pic(q.speak));fill()}};
 home();
+// progress bars and coloured matching pairs
+const st=document.createElement("style");st.textContent=`.prog{height:22px;border-radius:11px;border:2px solid var(--line)}.meter{display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--ok)}.chap{padding:10px 14px;border-radius:14px;border:2px solid var(--line);font-weight:700}`;document.head.append(st);
+const tint=p=>`linear-gradient(90deg,var(--okbg) ${p}%,var(--card) ${p}%)`;
+const meter=p=>`<span class="meter"><i style="width:${p}%"></i></span>`;
+const totals=units=>{const all=units.reduce((a,L)=>a+parts(L).length,0),done=units.reduce((a,L)=>a+Math.min(level(L),parts(L).length),0);return Math.round(100*done/(all||1))};
+const prevHome=home;
+home=function(){prevHome();const units=levelUnits(),path=document.querySelector(".path"),tiles=[...path.querySelectorAll(".lesson[onclick]")];
+  tiles.forEach((b,i)=>{const p=totals([units[i]]);b.style.background=tint(p);b.querySelector(".tx").insertAdjacentHTML("beforeend",meter(p)+`<small>${p}% done</small>`)});
+  for(let n=0;n*6<tiles.length;n++){const p=totals(units.slice(n*6,n*6+6));tiles[n*6].insertAdjacentHTML("beforebegin",`<div class="chap" style="background:${tint(p)}">Chapter ${n+1}: ${p}%${meter(p)}</div>`)}
+  const all=totals(units);path.insertAdjacentHTML("beforebegin",`<div class="chap" style="background:${tint(all)};margin-bottom:12px">${lvl()} progress: ${all}%${meter(all)}</div>`)};
+const COL=["#8e44ad","#2e9e4f","#14a3a8","#c99a06"];
+const colour=j=>COL[j]||`hsl(${(j*137)%360} 65% 45%)`;
+const paint=b=>{const c=colour(+b.dataset.j);b.style.background=`color-mix(in srgb, ${c} 28%, var(--card))`;b.style.boxShadow=`inset 8px 0 0 ${c}`};
+const oldMatch=match;
+match=function(q){const html=oldMatch(q);setTimeout(()=>document.querySelectorAll('.opt[data-k="et"]').forEach(paint));return html};
+const oldMt=mt;
+mt=function(b){oldMt(b);document.querySelectorAll(".opt[data-j]").forEach(x=>{if(x.disabled)paint(x)})};
+home();
